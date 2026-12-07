@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Configure release package
-        run: cmake --preset release -DCMAKE_INSTALL_LIBDIR=lib
+        run: cmake --preset release
 
       - name: Create release archives
         run: cpack --preset release
