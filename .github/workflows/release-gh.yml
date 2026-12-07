@@ -4,25 +4,53 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      publish_target:
+        description: "Upload workflow artifacts or publish a GitHub Release from a tag"
+        required: true
+        default: dry-run
+        type: choice
+        options:
+          - dry-run
+          - github-release
 
 jobs:
   github-release:
-    name: Create GitHub Release
+    name: Package release archives
     runs-on: ubuntu-latest
     permissions:
       contents: write
 
     steps:
+      - name: Require a tag for a manual release
+        if: ${{ inputs.publish_target == 'github-release' && github.ref_type != 'tag' }}
+        run: |
+          echo "::error::Run this workflow on a tag to publish a GitHub Release. Choose dry-run for branches."
+          exit 1
+
       - name: Checkout repository
         uses: actions/checkout@v7
 
       - name: Configure release package
-        run: cmake --preset release -DCMAKE_INSTALL_LIBDIR=lib
+        run: cmake --preset release
 
       - name: Create release archives
         run: cpack --preset release
 
-      - uses: softprops/action-gh-release@v3
+      - name: Upload release archives
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_target == 'dry-run' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-artifacts
+          path: |
+            dist/ndtbl-*.tar.gz
+            dist/ndtbl-*.zip
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: ${{ github.ref_type == 'tag' && (github.event_name == 'push' || inputs.publish_target == 'github-release') }}
+        uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true
           fail_on_unmatched_files: true
