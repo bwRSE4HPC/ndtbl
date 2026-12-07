@@ -4,7 +4,6 @@ on:
   workflow_call:
   workflow_dispatch:
 
-
 jobs:
   build-and-test-cpp:
     name: Testing on ${{matrix.os}} / mmap=${{ matrix.mmap }} / populate=${{ matrix.mmap_populate }} / lock=${{ matrix.mmap_lock }} / diagnostics=${{ matrix.mmap_diagnostics }}
