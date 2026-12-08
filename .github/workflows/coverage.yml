@@ -33,7 +33,7 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v7
+      uses: actions/checkout@v7.0.1
 
     - name: Install LCov
       run: |
@@ -62,7 +62,7 @@ jobs:
         lcov --directory . --capture --output-file coverage.info --ignore-errors mismatch,unused --exclude '*/catch2/*'
 
     - name: Upload C++ coverage to Codecov
-      uses: codecov/codecov-action@v7
+      uses: codecov/codecov-action@v7.1.1
       with:
         disable_search: true
         fail_ci_if_error: true
@@ -80,10 +80,10 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v7
+      uses: actions/checkout@v7.0.1
 
     - name: Set up Python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@v7.1.0
       with:
         python-version: "3.15"
 
@@ -103,7 +103,7 @@ jobs:
         grep -o 'filename="[^"]*"' coverage.xml | head -n 1000
 
     - name: Upload Python coverage to Codecov
-      uses: codecov/codecov-action@v7
+      uses: codecov/codecov-action@v7.1.1
       with:
         disable_search: true
         fail_ci_if_error: true
