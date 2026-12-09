@@ -58,21 +58,21 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
+      app: ${{ steps.filter.outputs.app }}
+      benchmarks: ${{ steps.filter.outputs.benchmarks }}
+      benchmarks_workflow: ${{ steps.filter.outputs.benchmarks_workflow }}
       ci: ${{ steps.filter.outputs.ci }}
+      consumers_workflow: ${{ steps.filter.outputs.consumers_workflow }}
+      coverage: ${{ steps.filter.outputs.coverage }}
+      cpp_consumers: ${{ steps.filter.outputs.cpp_consumers }}
       cpp_core: ${{ steps.filter.outputs.cpp_core }}
       cpp_tests: ${{ steps.filter.outputs.cpp_tests }}
-      cpp_consumers: ${{ steps.filter.outputs.cpp_consumers }}
-      app: ${{ steps.filter.outputs.app }}
+      cpp_workflow: ${{ steps.filter.outputs.cpp_workflow }}
+      examples: ${{ steps.filter.outputs.examples }}
+      examples_workflow: ${{ steps.filter.outputs.examples_workflow }}
       python_core: ${{ steps.filter.outputs.python_core }}
       python_tests: ${{ steps.filter.outputs.python_tests }}
-      benchmarks: ${{ steps.filter.outputs.benchmarks }}
-      examples: ${{ steps.filter.outputs.examples }}
-      coverage: ${{ steps.filter.outputs.coverage }}
-      cpp_workflow: ${{ steps.filter.outputs.cpp_workflow }}
-      consumers_workflow: ${{ steps.filter.outputs.consumers_workflow }}
-      benchmarks_workflow: ${{ steps.filter.outputs.benchmarks_workflow }}
       python_workflow: ${{ steps.filter.outputs.python_workflow }}
-      examples_workflow: ${{ steps.filter.outputs.examples_workflow }}
 
     steps:
     - name: Checkout repository

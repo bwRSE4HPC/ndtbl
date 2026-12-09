@@ -1,10 +1,10 @@
 name: CI
 
 on:
-  push:
+  pull_request:
     branches:
       - main
-  pull_request:
+  push:
     branches:
       - main
   workflow_dispatch:
@@ -27,28 +27,6 @@ jobs:
           || needs.changes.outputs.cpp_workflow == 'true' }}
     uses: ./.github/workflows/build-and-test-cpp.yml
 
-  test-python-cpp-example:
-    needs: changes
-    if: >-
-      ${{ github.event_name == 'workflow_dispatch'
-          || needs.changes.outputs.ci == 'true'
-          || needs.changes.outputs.cpp_core == 'true'
-          || needs.changes.outputs.python_core == 'true'
-          || needs.changes.outputs.examples == 'true'
-          || needs.changes.outputs.examples_workflow == 'true' }}
-    uses: ./.github/workflows/test-python-cpp-example.yml
-
-  test-cmake-consumers:
-    needs: changes
-    if: >-
-      ${{ github.event_name == 'workflow_dispatch'
-          || needs.changes.outputs.ci == 'true'
-          || needs.changes.outputs.cpp_core == 'true'
-          || needs.changes.outputs.cpp_consumers == 'true'
-          || needs.changes.outputs.app == 'true'
-          || needs.changes.outputs.consumers_workflow == 'true' }}
-    uses: ./.github/workflows/test-cmake-consumers.yml
-
   build-benchmarks:
     needs: changes
     if: >-
@@ -60,15 +38,6 @@ jobs:
           || needs.changes.outputs.benchmarks_workflow == 'true' }}
     uses: ./.github/workflows/build-benchmarks.yml
 
-  test-python:
-    needs: changes
-    if: >-
-      ${{ github.event_name == 'workflow_dispatch'
-          || needs.changes.outputs.ci == 'true'
-          || needs.changes.outputs.python_core == 'true'
-          || needs.changes.outputs.python_tests == 'true'
-          || needs.changes.outputs.python_workflow == 'true' }}
-    uses: ./.github/workflows/test-python.yml
 
   coverage:
     needs: changes
@@ -98,3 +67,35 @@ jobs:
             || needs.changes.outputs.coverage == 'true' }}
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+  test-cmake-consumers:
+    needs: changes
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch'
+          || needs.changes.outputs.ci == 'true'
+          || needs.changes.outputs.cpp_core == 'true'
+          || needs.changes.outputs.cpp_consumers == 'true'
+          || needs.changes.outputs.app == 'true'
+          || needs.changes.outputs.consumers_workflow == 'true' }}
+    uses: ./.github/workflows/test-cmake-consumers.yml
+
+  test-python:
+    needs: changes
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch'
+          || needs.changes.outputs.ci == 'true'
+          || needs.changes.outputs.python_core == 'true'
+          || needs.changes.outputs.python_tests == 'true'
+          || needs.changes.outputs.python_workflow == 'true' }}
+    uses: ./.github/workflows/test-python.yml
+
+  test-python-cpp-example:
+    needs: changes
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch'
+          || needs.changes.outputs.ci == 'true'
+          || needs.changes.outputs.cpp_core == 'true'
+          || needs.changes.outputs.python_core == 'true'
+          || needs.changes.outputs.examples == 'true'
+          || needs.changes.outputs.examples_workflow == 'true' }}
+    uses: ./.github/workflows/test-python-cpp-example.yml
