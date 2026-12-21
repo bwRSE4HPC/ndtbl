@@ -1,24 +1,25 @@
 {
+  "access_right": "open",
+  "communities": [
+    {
+      "identifier": "bwrse4hpc"
+    }
+  ],
   "creators": [
     {
       "name": "Isensee, Thomas",
       "orcid": "0000-0002-7242-4529",
       "affiliation":
-        "Scientific Software Center (SSC), Interdisciplinary Center for Scientific Computing (IWR), Heidelberg University, Germany",
-      "type": "ProjectMember"
+        "Scientific Software Center (SSC), Interdisciplinary Center for Scientific Computing (IWR), Heidelberg University, Germany"
     }
   ],
-  "title": "ndtbl",
-  "access_right": "open",
+  "description":
+    "ndtbl is an open-source toolkit for multidimensional lookup tables in scientific simulations. It provides a compact, self-describing binary format, Python tools for creating and inspecting tables, and a header-only C++ library for multilinear and cubic interpolation. Optional memory mapping lets processes  share large tables without loading a separate copy per process.",
   "keywords": [
     "scientific software"
   ],
-  "license": "mit",
-  "upload_type": "software",
   "language": "eng",
-  "communities": [
-    {
-      "identifier": "bwrse4hpc"
-    }
-  ]
+  "license": "mit",
+  "title": "ndtbl",
+  "upload_type": "software"
 }
